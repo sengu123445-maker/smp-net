@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07100d">
-<meta name="description" content="DragonSMP — a Minecraft NeoForge 1.21.1 community.">
+<meta name="description" content="DragonSMP — a Minecraft Java Edition Forge 1.20.1 community.">
 <title>SMP.net — DragonSMP</title>
 <style>
 :root{--bg:#07100d;--panel:#101d18;--panel2:#14251d;--green:#68f0a5;--lime:#b8ff75;--muted:#a4b8ad;--white:#f4fff8;--line:#ffffff18;--red:#ff9999}
@@ -13,7 +13,7 @@ header{position:sticky;top:0;background:#07100ded;backdrop-filter:blur(14px);bor
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 17px;border-radius:10px;font-weight:850;border:1px solid transparent;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}.primary{background:var(--green);color:#06120b}.secondary{border-color:#ffffff30;background:#ffffff08}.disabled{opacity:.45;pointer-events:none}
 .hero{padding:90px 0 65px;text-align:center;position:relative;overflow:hidden}.pill{display:inline-block;border:1px solid #68f0a544;background:#68f0a510;color:var(--green);border-radius:99px;padding:8px 13px;font-size:.76rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
 h1{font-size:clamp(3.3rem,10vw,7rem);line-height:.92;letter-spacing:-.09em;margin:25px 0 16px}h1 span{color:var(--green)}.hero p{max-width:670px;margin:auto;color:var(--muted);font-size:1.08rem;line-height:1.7}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:27px}
-.statuses{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:680px;margin:40px auto 0;text-align:left}.status,.card,.connect-card,.news-card,.mod-card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px}.status small,.eyebrow{color:var(--muted);font-weight:850;letter-spacing:.1em;text-transform:uppercase;font-size:.75rem}.state{float:right;color:var(--muted);font-size:.78rem;font-weight:900}.online{color:var(--green)}.offline{color:var(--red)}.players{font-weight:900;font-size:1.12rem;margin-top:8px}
+.statuses{display:grid;grid-template-columns:1fr;gap:12px;max-width:680px;margin:40px auto 0;text-align:left}.status,.card,.connect-card,.news-card,.mod-card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px}.status small,.eyebrow{color:var(--muted);font-weight:850;letter-spacing:.1em;text-transform:uppercase;font-size:.75rem}.state{float:right;color:var(--muted);font-size:.78rem;font-weight:900}.online{color:var(--green)}.offline{color:var(--red)}.players{font-weight:900;font-size:1.12rem;margin-top:8px}
 section{padding:66px 0}.head{text-align:center;margin-bottom:30px}.head small{color:var(--green);font-weight:900;letter-spacing:.15em}.head h2{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.06em;margin:8px 0}.head p{color:var(--muted);margin:0;line-height:1.6}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card h3,.connect-card h3{margin:0 0 8px}.card p,.connect-card p,.news-card p,.mod-card p{color:var(--muted);line-height:1.6;margin:0}.icon{font-size:1.5rem;margin-bottom:10px}
 .connect{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ipline{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#07100d;border:1px solid var(--line);border-radius:9px;padding:10px;margin-top:14px}.ipline code{color:var(--lime);overflow-wrap:anywhere}.copy{border:0;border-radius:8px;background:var(--green);color:#06120b;padding:8px 11px;font-weight:900;cursor:pointer}.hint{font-size:.78rem;color:var(--muted);margin-top:9px}
 .modpack{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:stretch}.feature{background:linear-gradient(145deg,#173b2b,#101d18);border:1px solid #68f0a544;border-radius:18px;padding:26px}.feature h3{font-size:1.6rem;margin:8px 0}.feature p{color:var(--muted);line-height:1.65}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.chip{font-size:.78rem;padding:6px 9px;border-radius:99px;background:#ffffff0d;border:1px solid var(--line);color:var(--muted)}.notice{border:1px solid #ffce6a55;background:#ffce6a0c;color:#f4dcae;border-radius:11px;padding:12px;font-size:.85rem;line-height:1.5;margin-top:16px}
@@ -33,36 +33,24 @@ footer{padding:25px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 <div class="actions"><a class="btn primary" href="#connect">Join DragonSMP →</a><a class="btn secondary" href="#mods">View modpack</a></div>
 <div class="statuses">
 <div class="status"><small>Java Edition</small><span class="state" id="javaState">Not configured</span><div class="players" id="javaPlayers">Server address coming soon</div></div>
-<div class="status"><small>Bedrock Edition</small><span class="state" id="bedrockState">Not configured</span><div class="players" id="bedrockPlayers">Geyser address coming soon</div></div>
+
 </div></div></section>
 <section id="about"><div class="wrap"><div class="head"><small>THE DRAGON SMP EXPERIENCE</small><h2>Your world. Your adventure.</h2><p>A community survival world built around exploration, teamwork, and dragons.</p></div><div class="grid">
 <article class="card"><div class="icon">🐉</div><h3>Dragon adventures</h3><p>Discover the Book of Dragons experience and explore a world full of adventure.</p></article>
 <article class="card"><div class="icon">🏡</div><h3>Build your legacy</h3><p>Create a base, build a town, and work together on community projects.</p></article>
-<article class="card"><div class="icon">🌍</div><h3>Community play</h3><p>Java and Bedrock connection details will appear here when hosting is configured.</p></article>
+<article class="card"><div class="icon">🌍</div><h3>Community play</h3><p>Join the Java Edition server, explore together, and build your own dragon-riding adventure.</p></article>
 </div></div></section>
-<section id="connect"><div class="wrap"><div class="head"><small>JOIN THE WORLD</small><h2>Choose your edition.</h2><p>Use the connection address for your edition once the Singapore server is online.</p></div><div class="connect">
-<article class="connect-card"><h3>☕ Java Edition</h3><p>For Minecraft Java players. The required NeoForge client modpack may be needed.</p><div class="ipline"><code id="javaAddress">SERVER_ADDRESS_NOT_SET</code><button class="copy" data-copy="javaAddress">Copy</button></div><div class="hint">Minecraft 1.21.1 · NeoForge</div></article>
-<article class="connect-card"><h3>🪨 Bedrock Edition</h3><p>For supported Bedrock clients connecting through Geyser.</p><div class="ipline"><code id="bedrockAddress">SERVER_ADDRESS_NOT_SET</code><button class="copy" data-copy="bedrockAddress">Copy</button></div><div class="hint">Port: <span id="bedrockPort">19132</span> · Confirm the actual Geyser port with the host.</div></article>
+<section id="connect"><div class="wrap"><div class="head"><small>JOIN THE WORLD</small><h2>Connect to DragonSMP.</h2><p>DragonSMP is a Java Edition server. Install the required client modpack before joining.</p></div><div class="connect">
+<article class="connect-card"><h3>☕ Java Edition</h3><p>For Minecraft Java Edition. Install the DragonSMP Forge modpack before joining.</p><div class="ipline"><code id="javaAddress">SERVER_ADDRESS_NOT_SET</code><button class="copy" data-copy="javaAddress">Copy</button></div><div class="hint">Minecraft 1.20.1 · Forge 47.4.32</div></article>
+
 </div></div></section>
 <section id="mods"><div class="wrap"><div class="head"><small>DRAGONSMP DOWNLOADS</small><h2>Modpack & mod library.</h2><p>One organized place for the DragonSMP mod collection.</p></div>
-<div class="modpack"><div class="feature"><div class="eyebrow">Official community modpack</div><h3>DragonSMP Modpack</h3><p>Built for Minecraft 1.21.1 with NeoForge and Book of Dragons. The downloadable client pack will be enabled after the actual, compatible mod files are packaged and uploaded.</p><div class="chips"><span class="chip">Minecraft 1.21.1</span><span class="chip">NeoForge</span><span class="chip">Book of Dragons 1.4.2</span></div><a class="btn primary disabled" id="modpackButton" href="#" aria-disabled="true">Modpack download coming soon</a><div class="notice">The listed names are a planned mod inventory, not downloadable JAR files. Client and server requirements must be checked before publishing a pack. Never install server-only files in a client pack or client-only files on the server.</div></div>
-<div class="feature"><div class="eyebrow">Server information</div><h3>Singapore hosting</h3><p>Target location: Singapore. The website will show live status only after a real server address is added and the status service can reach it.</p><div class="chips"><span class="chip">NeoForge 1.21.1</span><span class="chip">Geyser + Floodgate</span><span class="chip">Java + Bedrock</span></div><p class="hint">Hosting provider and availability are not connected to this static website yet.</p></div></div>
+<div class="modpack"><div class="feature"><div class="eyebrow">Official community modpack</div><h3>DragonSMP Modpack</h3><p>Built for Minecraft 1.20.1 with Forge 47.4.32, Book of Dragons, DragonBond, and FAUNA Engine. The client download will be enabled once the compatible client pack is packaged and uploaded.</p><div class="chips"><span class="chip">Minecraft 1.20.1</span><span class="chip">Forge 47.4.32</span><span class="chip">Book of Dragons</span><span class="chip">DragonBond</span><span class="chip">FAUNA Engine</span></div><a class="btn primary disabled" id="modpackButton" href="#" aria-disabled="true">Modpack download coming soon</a><div class="notice">The listed names are a planned mod inventory, not downloadable JAR files. Client and server requirements must be checked before publishing a pack. Never install server-only files in a client pack or client-only files on the server.</div></div>
+<div class="feature"><div class="eyebrow">Server information</div><h3>Singapore hosting</h3><p>Hosted in Singapore on TickHosting. Players connect using the Java server address shown above.</p><div class="chips"><span class="chip">Forge 1.20.1</span><span class="chip">Java Edition</span><span class="chip">Singapore</span></div><p class="hint">Server address: dragonsmp1.mineserver.uno:50535</p></div></div>
 <div style="height:18px"></div><div class="mod-list" id="modList">
-<article class="mod-card"><strong>Alternate Current</strong><span>NeoForge · 1.9.0</span></article>
-<article class="mod-card"><strong>Auroran's Dragonbond Util</strong><span>1.21.1 · 1.3.0</span></article>
-<article class="mod-card"><strong>Book of Dragons</strong><span>1.21.1 · 1.4.2</span></article>
-<article class="mod-card"><strong>Clumps</strong><span>1.0.2+mod</span></article>
-<article class="mod-card"><strong>FastSuite</strong><span>1.21.1 · 6.0.7</span></article>
-<article class="mod-card"><strong>FAUNA Engine</strong><span>1.3</span></article>
-<article class="mod-card"><strong>Floodgate</strong><span>2.2.4-b38 · server component</span></article>
-<article class="mod-card"><strong>Geyser</strong><span>2.4.4-b705 · server component</span></article>
-<article class="mod-card"><strong>Geyser & Floodgate Auto Uploader</strong><span>1.4.1</span></article>
-<article class="mod-card"><strong>Lithium</strong><span>0.15.4 · NeoForge 1.21.1</span></article>
-<article class="mod-card"><strong>ModernFix</strong><span>5.28.0 · 1.21.1</span></article>
-<article class="mod-card"><strong>NoisiumForked</strong><span>2.7.0 · 1.21–1.21.1</span></article>
-<article class="mod-card"><strong>Placebo</strong><span>9.9.4 · 1.21.1</span></article>
-<article class="mod-card"><strong>ServerCore</strong><span>1.5.19 · 1.21.1</span></article>
-<article class="mod-card"><strong>Sodium</strong><span>0.8.15 · NeoForge 1.21.1 · client-side</span></article>
+<article class="mod-card"><strong>Book of Dragons</strong><span>1.4.2 · Minecraft 1.20.1</span></article>
+<article class="mod-card"><strong>DragonBond</strong><span>1.3.0 · Minecraft 1.20.1</span></article>
+<article class="mod-card"><strong>FAUNA Engine</strong><span>1.3 · Minecraft 1.20.1 Forge</span></article>
 </div></div></section>
 <section id="news"><div class="wrap"><div class="head"><small>SERVER UPDATES</small><h2>News & announcements.</h2><p>Updates from the DragonSMP community.</p></div><div class="news" id="newsList"><article class="news-card"><small>Website update</small><h3>SMP.net V3 is here</h3><p>The DragonSMP website now includes a mod library and modpack information.</p></article><article class="news-card"><small>Coming soon</small><h3>Singapore server launch</h3><p>Connection details will be posted after hosting is configured and tested.</p></article></div></div></section>
 <section id="community"><div class="wrap"><div class="discord"><div class="head"><small>STAY CONNECTED</small><h2>Join the community.</h2></div><p>Get announcements, meet other players, and keep up with DragonSMP.</p><a class="btn primary" id="discordButton" href="#community">Discord invite coming soon</a></div></div></section>
@@ -70,9 +58,7 @@ footer{padding:25px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 <script>
 /* EDIT THESE SETTINGS after your host creates the Singapore server. */
 const CONFIG={
- javaHost:"",          // Example: play.yourserver.net:25565
- bedrockHost:"",       // Geyser address; may be same as Java host
- bedrockPort:19132,    // Replace with the actual Geyser UDP port
+ javaHost:"dragonsmp1.mineserver.uno:50535"
  discordInvite:"",     // Example: https://discord.gg/your-invite
  modpackUrl:"",        // Direct URL to the finished client modpack ZIP
  news:[
@@ -82,8 +68,6 @@ const CONFIG={
 };
 document.getElementById("year").textContent=new Date().getFullYear();
 document.getElementById("javaAddress").textContent=CONFIG.javaHost||"SERVER_ADDRESS_NOT_SET";
-document.getElementById("bedrockAddress").textContent=CONFIG.bedrockHost||"SERVER_ADDRESS_NOT_SET";
-document.getElementById("bedrockPort").textContent=CONFIG.bedrockPort;
 const discord=document.getElementById("discordButton");
 if(CONFIG.discordInvite){discord.href=CONFIG.discordInvite;discord.target="_blank";discord.rel="noopener";discord.textContent="Join our Discord ↗";}
 const pack=document.getElementById("modpackButton");
@@ -91,10 +75,9 @@ if(CONFIG.modpackUrl){pack.href=CONFIG.modpackUrl;pack.classList.remove("disable
 document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{const t=document.getElementById(b.dataset.copy).textContent;if(t==="SERVER_ADDRESS_NOT_SET"){b.textContent="Not set";setTimeout(()=>b.textContent="Copy",1300);return;}try{await navigator.clipboard.writeText(t);b.textContent="Copied!";}catch{b.textContent="Copy unavailable";}setTimeout(()=>b.textContent="Copy",1400);}));
 function status(id,state,isOnline,msg){const s=document.getElementById(id+"State");s.textContent=state;s.className="state "+(isOnline?"online":"offline");document.getElementById(id+"Players").textContent=msg;}
 async function checkJava(){if(!CONFIG.javaHost)return status("java","Not configured",false,"Add your server address");try{const r=await fetch("https://api.mcsrvstat.us/3/"+encodeURIComponent(CONFIG.javaHost));const d=await r.json();status("java",d.online?"Online":"Offline",!!d.online,d.online?`${d.players?.online??0} / ${d.players?.max??"?"} players online`:"Server is offline");}catch{status("java","Unavailable",false,"Status check unavailable");}}
-async function checkBedrock(){if(!CONFIG.bedrockHost)return status("bedrock","Not configured",false,"Add your Geyser address");try{const r=await fetch("https://api.mcsrvstat.us/bedrock/3/"+encodeURIComponent(CONFIG.bedrockHost)+":"+encodeURIComponent(CONFIG.bedrockPort));const d=await r.json();status("bedrock",d.online?"Online":"Offline",!!d.online,d.online?`${d.players?.online??0} / ${d.players?.max??"?"} players online`:"Server is offline");}catch{status("bedrock","Unavailable",false,"Status check unavailable");}}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 document.getElementById("newsList").innerHTML=CONFIG.news.map(n=>`<article class="news-card"><small>${esc(n.date)}</small><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p></article>`).join("");
-checkJava();checkBedrock();setInterval(()=>{checkJava();checkBedrock();},60000);
+checkJava();setInterval(checkJava,60000);
 </script>
 </body>
 </html>
