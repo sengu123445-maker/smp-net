@@ -32,7 +32,7 @@ footer{padding:25px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 <p>Explore, build, team up, and discover a world shaped by dragons. Welcome to DragonSMP — powered by SMP.net.</p>
 <div class="actions"><a class="btn primary" href="#connect">Join DragonSMP →</a><a class="btn secondary" href="#mods">View modpack</a></div>
 <div class="statuses">
-<div class="status"><small>Java Edition</small><span class="state" id="javaState">Not configured</span><div class="players" id="javaPlayers">Server address coming soon</div></div>
+<div class="status"><small>Java Edition</small><span class="state" id="javaState">Not configured</span><div class="players" id="javaPlayers">dragonsmp1.mineserver.uno:50535</div></div>
 
 </div></div></section>
 <section id="about"><div class="wrap"><div class="head"><small>THE DRAGON SMP EXPERIENCE</small><h2>Your world. Your adventure.</h2><p>A community survival world built around exploration, teamwork, and dragons.</p></div><div class="grid">
@@ -45,25 +45,26 @@ footer{padding:25px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 
 </div></div></section>
 <section id="mods"><div class="wrap"><div class="head"><small>DRAGONSMP DOWNLOADS</small><h2>Modpack & mod library.</h2><p>One organized place for the DragonSMP mod collection.</p></div>
-<div class="modpack"><div class="feature"><div class="eyebrow">Official community modpack</div><h3>DragonSMP Modpack</h3><p>Built for Minecraft 1.20.1 with Forge 47.4.32, Book of Dragons, DragonBond, and FAUNA Engine. The client download will be enabled once the compatible client pack is packaged and uploaded.</p><div class="chips"><span class="chip">Minecraft 1.20.1</span><span class="chip">Forge 47.4.32</span><span class="chip">Book of Dragons</span><span class="chip">DragonBond</span><span class="chip">FAUNA Engine</span></div><a class="btn primary disabled" id="modpackButton" href="#" aria-disabled="true">Modpack download coming soon</a><div class="notice">The listed names are a planned mod inventory, not downloadable JAR files. Client and server requirements must be checked before publishing a pack. Never install server-only files in a client pack or client-only files on the server.</div></div>
-<div class="feature"><div class="eyebrow">Server information</div><h3>Singapore hosting</h3><p>Hosted in Singapore on TickHosting. Players connect using the Java server address shown above.</p><div class="chips"><span class="chip">Forge 1.20.1</span><span class="chip">Java Edition</span><span class="chip">Singapore</span></div><p class="hint">Server address: dragonsmp1.mineserver.uno:50535</p></div></div>
+<div class="modpack"><div class="feature"><div class="eyebrow">Official community modpack</div><h3>DragonSMP Modpack</h3><p>Built for Minecraft 1.20.1 with Forge 47.4.32. Includes Book of Dragons, DragonBond, FAUNA Engine, and the required AzureLib library. The installer-ready client pack is being prepared; the download will activate after the pack is built and tested.</p><div class="chips"><span class="chip">Minecraft 1.20.1</span><span class="chip">Forge 47.4.32</span><span class="chip">Book of Dragons</span><span class="chip">DragonBond</span><span class="chip">FAUNA Engine</span><span class="chip">AzureLib</span></div><a class="btn primary disabled" id="modpackButton" href="#" aria-disabled="true">Modpack download coming soon</a><div class="notice">The listed names are a planned mod inventory, not downloadable JAR files. Client and server requirements must be checked before publishing a pack. Never install server-only files in a client pack or client-only files on the server.</div></div>
+<div class="feature"><div class="eyebrow">Server information</div><h3>Singapore hosting</h3><p>Hosted in Singapore on TickHosting. Players connect using the Java server address shown above.</p><div class="chips"><span class="chip">Forge 1.20.1</span><span class="chip">Java Edition</span><span class="chip">Singapore</span></div><p class="hint">Java server address: <strong>dragonsmp1.mineserver.uno:50535</strong></p></div></div>
 <div style="height:18px"></div><div class="mod-list" id="modList">
 <article class="mod-card"><strong>Book of Dragons</strong><span>1.4.2 · Minecraft 1.20.1</span></article>
 <article class="mod-card"><strong>DragonBond</strong><span>1.3.0 · Minecraft 1.20.1</span></article>
 <article class="mod-card"><strong>FAUNA Engine</strong><span>1.3 · Minecraft 1.20.1 Forge</span></article>
+<article class="mod-card"><strong>AzureLib</strong><span>3.2.14 · required library · Forge 1.20.1</span></article>
 </div></div></section>
 <section id="news"><div class="wrap"><div class="head"><small>SERVER UPDATES</small><h2>News & announcements.</h2><p>Updates from the DragonSMP community.</p></div><div class="news" id="newsList"><article class="news-card"><small>Website update</small><h3>SMP.net V3 is here</h3><p>The DragonSMP website now includes a mod library and modpack information.</p></article><article class="news-card"><small>Coming soon</small><h3>Singapore server launch</h3><p>Connection details will be posted after hosting is configured and tested.</p></article></div></div></section>
 <section id="community"><div class="wrap"><div class="discord"><div class="head"><small>STAY CONNECTED</small><h2>Join the community.</h2></div><p>Get announcements, meet other players, and keep up with DragonSMP.</p><a class="btn primary" id="discordButton" href="#community">Discord invite coming soon</a></div></div></section>
 </main><footer><div class="wrap"><span>© <span id="year"></span> SMP.net · DragonSMP</span><span>Not an official Minecraft product or service.</span></div></footer>
 <script>
-/* EDIT THESE SETTINGS after your host creates the Singapore server. */
+/* DragonSMP website settings. */
 const CONFIG={
- javaHost:"dragonsmp1.mineserver.uno:50535"
+ javaHost:"dragonsmp1.mineserver.uno:50535",
  discordInvite:"",     // Example: https://discord.gg/your-invite
  modpackUrl:"",        // Direct URL to the finished client modpack ZIP
  news:[
   {date:"Website update",title:"SMP.net V3 is here",body:"The DragonSMP website now includes a mod library and modpack information."},
-  {date:"Coming soon",title:"Singapore server launch",body:"Connection details will be posted after hosting is configured and tested."}
+  {date:"Server configured",title:"DragonSMP connection address",body:"Java Edition players can connect at dragonsmp1.mineserver.uno:50535. Use Minecraft 1.20.1 with Forge 47.4.32 and the DragonSMP client modpack."}
  ]
 };
 document.getElementById("year").textContent=new Date().getFullYear();
