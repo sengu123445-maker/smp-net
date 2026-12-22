@@ -134,7 +134,34 @@ const discord=document.getElementById("discordButton");
 if(CONFIG.discordInvite){discord.href=CONFIG.discordInvite;discord.target="_blank";discord.rel="noopener";discord.textContent="Join our Discord ↗";}
 document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{const t=document.getElementById(b.dataset.copy).textContent;if(t==="SERVER_ADDRESS_NOT_SET"){b.textContent="Not set";setTimeout(()=>b.textContent="Copy",1300);return;}try{await navigator.clipboard.writeText(t);b.textContent="Copied!";}catch{b.textContent="Copy unavailable";}setTimeout(()=>b.textContent="Copy",1400);}));
 function status(id,state,isOnline,msg){const s=document.getElementById(id+"State");s.textContent=state;s.className="state "+(isOnline?"online":"offline");document.getElementById(id+"Players").textContent=msg;}
-async function checkJava(){if(!CONFIG.javaHost)return status("java","Not configured",false,"Add your server address");try{const r=await fetch("https://api.mcsrvstat.us/3/"+encodeURIComponent(CONFIG.javaHost));const d=await r.json();status("java",d.online?"Online":"Offline",!!d.online,d.online?`${d.players?.online??0} / ${d.players?.max??"?"} players online`:"Server is offline");}catch{status("java","Unavailable",false,"Status check unavailable");}}
+async function checkJava(){
+ if(!CONFIG.javaHost)return status("java","Not configured",false,"Add your server address");
+ const address=encodeURIComponent(CONFIG.javaHost);
+ const endpoints=[
+  "https://api.mcstatus.io/v2/status/java/"+address+"?query=false&timeout=5",
+  "https://api.mcsrvstat.us/3/"+address
+ ];
+ const results=await Promise.allSettled(endpoints.map(async url=>{
+  const response=await fetch(url,{cache:"no-store"});
+  if(!response.ok)throw new Error("Status service returned "+response.status);
+  const data=await response.json();
+  if(typeof data.online!=="boolean")throw new Error("Invalid status response");
+  return data;
+ }));
+ const valid=results.filter(result=>result.status==="fulfilled").map(result=>result.value);
+ const online=valid.find(data=>data.online);
+ if(online){
+  const count=online.players?.online??0;
+  const maximum=online.players?.max??"?";
+  status("java","Online",true,count+" / "+maximum+" players online");
+  return;
+ }
+ if(valid.length){
+  status("java","Offline",false,"No players online · Server did not respond");
+  return;
+ }
+ status("java","Status unavailable",false,"Could not reach either status service · Try again shortly");
+}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 document.getElementById("newsList").innerHTML=CONFIG.news.map(n=>`<article class="news-card"><small>${esc(n.date)}</small><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p></article>`).join("");
 checkJava();setInterval(checkJava,60000);
